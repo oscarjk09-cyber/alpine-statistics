@@ -1,1865 +1,259 @@
-```css
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-/* =====================================================
-   GLOBALT
-===================================================== */
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
-    font-family: 'Inter', Arial, sans-serif;
-    background:
-        radial-gradient(
-            circle at 20% 0%,
-            rgba(56, 189, 248, 0.07),
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at 80% 20%,
-            rgba(56, 189, 248, 0.04),
-            transparent 30%
-        ),
-        #080d18;
-
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, .07), transparent 35%),
+                radial-gradient(circle at 80% 20%, rgba(56, 189, 248, .04), transparent 30%),
+                #080d18;
     color: #f8fafc;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
 }
+button, input, select { font-family: inherit; }
 
-button,
-input,
-select {
-    font-family: inherit;
+/* Tilgjengelighet: hopp til innhold og tastaturfokus */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    background: #38bdf8;
+    color: #07111e;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 800;
+    z-index: 999;
+    text-decoration: none;
 }
-
-/* =====================================================
-   NAVIGASJON
-===================================================== */
+.skip-link:focus { top: 16px; }
+:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 3px;
+}
 
 nav {
     min-height: 85px;
-    padding: 0 7%;
-
+    padding: 15px 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-
+    flex-wrap: wrap;
+    gap: 15px;
     position: sticky;
     top: 0;
     z-index: 100;
-
-    background: rgba(8, 13, 24, 0.58);
-
-    backdrop-filter: blur(30px) saturate(160%);
-    -webkit-backdrop-filter: blur(30px) saturate(160%);
-
-    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    background: rgba(8, 13, 24, .75);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border-bottom: 1px solid rgba(148, 163, 184, .16);
 }
-
-/* NTG LOGO */
-
-.ntg-logo {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-}
-
-.ntg-logo img {
-    width: 115px;
-    height: auto;
-    display: block;
-
-    transition: transform 0.25s ease;
-}
-
-.ntg-logo:hover img {
-    transform: scale(1.03);
-}
-
-/* NAV TEKST */
-
-nav h2 {
-    font-size: 19px;
-    letter-spacing: 2px;
-    font-weight: 900;
-}
-
-nav h2 span {
-    color: #38bdf8;
-}
-
+nav h2 { font-size: 19px; letter-spacing: 2px; font-weight: 900; }
+nav h2 span { color: #38bdf8; }
+nav > div { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
 nav a {
-    color: #aab7ca;
+    color: #cbd5e1;
     text-decoration: none;
-
-    margin-left: 25px;
-
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
-
-    transition:
-        color 0.25s ease,
-        transform 0.25s ease;
+    transition: color .25s ease;
 }
+nav a:hover { color: #38bdf8; }
 
-nav a:hover {
-    color: #38bdf8;
-    transform: translateY(-1px);
+.theme-toggle {
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, .3);
+    background: rgba(15, 25, 42, .65);
+    color: #f8fafc;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
 }
-
-/* =====================================================
-   FORSIDE / HERO
-===================================================== */
 
 .hero {
-    min-height: 680px;
-    padding: 110px 10%;
-
+    min-height: 620px;
+    padding: 100px 10%;
     display: flex;
     flex-direction: column;
     justify-content: center;
-
     position: relative;
     overflow: hidden;
-
-    background:
-        linear-gradient(
-            90deg,
-            rgba(8, 13, 24, 0.96) 0%,
-            rgba(8, 13, 24, 0.82) 30%,
-            rgba(8, 13, 24, 0.38) 58%,
-            rgba(8, 13, 24, 0.08) 100%
-        ),
-        linear-gradient(
-            0deg,
-            rgba(8, 13, 24, 0.72),
-            transparent 45%
-        ),
-        url("hero-alpinist.png");
-
+    background: linear-gradient(90deg, rgba(8, 13, 24, .96) 0%, rgba(8, 13, 24, .82) 35%, rgba(8, 13, 24, .45) 70%, rgba(8, 13, 24, .2) 100%),
+                linear-gradient(0deg, rgba(8, 13, 24, .8), transparent 45%),
+                url("hero-alpinist.png");
     background-size: cover;
     background-position: center 55%;
 }
-
-.hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background:
-        radial-gradient(
-            circle at 70% 40%,
-            rgba(56, 189, 248, 0.10),
-            transparent 35%
-        );
-
-    pointer-events: none;
-}
-
-.hero > * {
-    position: relative;
-    z-index: 2;
-}
-
-.hero p:first-child {
-    color: #38bdf8;
-
-    letter-spacing: 5px;
-    font-size: 13px;
-    font-weight: 800;
-}
-
-.hero h1 {
-    font-size: clamp(55px, 8vw, 100px);
-    line-height: 0.95;
-
-    letter-spacing: -5px;
-    font-weight: 900;
-
-    margin: 25px 0;
-}
-
-.hero p {
-    max-width: 470px;
-
-    color: #cbd5e1;
-
-    line-height: 1.8;
-}
-
-.hero-tag {
-    margin-top: 55px;
-
-    color: #64748b;
-
-    font-size: 10px;
-    letter-spacing: 3px;
-    font-weight: 700;
-}
-
-/* =====================================================
-   KNAPPER
-===================================================== */
+.hero > * { position: relative; z-index: 2; }
+.hero p:first-child { color: #38bdf8; letter-spacing: 4px; font-size: 13px; font-weight: 800; }
+.hero h1 { font-size: clamp(48px, 8vw, 96px); line-height: .95; letter-spacing: -3px; font-weight: 900; margin: 25px 0; }
+.hero p { max-width: 490px; color: #e2e8f0; line-height: 1.75; }
+.hero-tag { margin-top: 50px; color: #cbd5e1; font-size: 11px; letter-spacing: 2.5px; font-weight: 700; }
 
 .button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     width: fit-content;
-
     margin-top: 30px;
     padding: 16px 25px;
-
-    background: rgba(56, 189, 248, 0.92);
-    color: #07111e;
-
-    text-decoration: none;
-
-    border-radius: 8px;
-
-    font-size: 13px;
-    font-weight: 800;
-
-    position: relative;
-    overflow: hidden;
-
-    box-shadow:
-        0 8px 30px rgba(56, 189, 248, 0.16);
-
-    transition:
-        transform 0.25s ease,
-        background 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-.button:hover {
-    background: #ffffff;
-
-    transform: translateY(-3px);
-
-    box-shadow:
-        0 12px 35px rgba(255, 255, 255, 0.12);
-}
-
-/* =====================================================
-   HOVEDINNHOLD
-===================================================== */
-
-main {
-    width: 100%;
-    max-width: 1250px;
-
-    margin: 0 auto;
-
-    padding: 30px;
-}
-
-section {
-    padding: 75px 0;
-}
-
-.section-label {
-    color: #38bdf8;
-
-    font-size: 11px;
-    letter-spacing: 3px;
-    font-weight: 800;
-
-    margin-bottom: 12px;
-}
-
-section h2 {
-    color: #f8fafc;
-
-    font-size: 34px;
-    font-weight: 800;
-
-    margin-bottom: 15px;
-}
-
-.section-description {
-    color: #94a3b8;
-
-    line-height: 1.7;
-
-    margin-bottom: 30px;
-}
-
-/* =====================================================
-   FELLES LIQUID GLASS
-===================================================== */
-
-.overview-card,
-.selectors,
-.chart-container,
-.card,
-.athlete-card,
-#about {
-    position: relative;
-    overflow: hidden;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(20, 31, 50, 0.68),
-            rgba(10, 18, 32, 0.54)
-        );
-
-    border: 1px solid rgba(148, 163, 184, 0.13);
-
-    backdrop-filter: blur(25px) saturate(140%);
-    -webkit-backdrop-filter: blur(25px) saturate(140%);
-
-    box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.07),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.02);
-}
-
-/* FAST GLASSREFLEKS */
-
-.overview-card::before,
-.selectors::before,
-.chart-container::before,
-.card::before,
-.athlete-card::before,
-#about::before {
-    content: "";
-
-    position: absolute;
-    inset: 0;
-
-    border-radius: inherit;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.10),
-            transparent 35%,
-            transparent 70%,
-            rgba(255, 255, 255, 0.025)
-        );
-
-    pointer-events: none;
-}
-
-/* BEVEGELIG LYSLINJE */
-
-.overview-card::after,
-.selectors::after,
-.chart-container::after,
-.card::after,
-.athlete-card::after,
-#about::after {
-    content: "";
-
-    position: absolute;
-
-    top: -100%;
-    left: -70%;
-
-    width: 45%;
-    height: 300%;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            rgba(255, 255, 255, 0.09),
-            transparent
-        );
-
-    transform: rotate(18deg);
-
-    transition: left 0.8s ease;
-
-    pointer-events: none;
-}
-
-.overview-card:hover::after,
-.selectors:hover::after,
-.chart-container:hover::after,
-.card:hover::after,
-.athlete-card:hover::after,
-#about:hover::after {
-    left: 120%;
-}
-
-/* =====================================================
-   OVERSIKT
-===================================================== */
-
-.overview {
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 20px;
-
-    padding-top: 40px;
-}
-
-.overview-card {
-    padding: 25px;
-
-    border-radius: 16px;
-
-    transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-.overview-card:hover {
-    transform: translateY(-4px);
-
-    border-color: rgba(56, 189, 248, 0.30);
-
-    box-shadow:
-        0 18px 50px rgba(0, 0, 0, 0.25),
-        0 0 35px rgba(56, 189, 248, 0.04);
-}
-
-.overview-card span,
-.overview-card small {
-    display: block;
-    color: #94a3b8;
-}
-
-.overview-card span {
-    font-size: 11px;
-
-    font-weight: 700;
-
-    letter-spacing: 2px;
-}
-
-.overview-card strong {
-    display: block;
-
-    font-size: 38px;
-
-    margin: 12px 0 5px;
-
-    color: #38bdf8;
-}
-
-.overview-card small {
-    font-size: 12px;
-}
-
-/* =====================================================
-   SAMMENLIGNING
-===================================================== */
-
-.selectors {
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 20px;
-
-    padding: 25px;
-
-    border-radius: 16px;
-}
-
-label {
-    display: block;
-
-    color: #94a3b8;
-
-    font-size: 12px;
-    font-weight: 700;
-
-    margin-bottom: 12px;
-}
-
-select,
-input[type="search"] {
-    width: 100%;
-
-    padding: 15px;
-
-    background: rgba(15, 25, 42, 0.48);
-
-    color: white;
-
-    border: 1px solid rgba(255, 255, 255, 0.14);
-
-    border-radius: 9px;
-
-    font-size: 13px;
-
-    outline: none;
-
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-
-    transition:
-        border-color 0.2s ease,
-        background 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-select:hover,
-input[type="search"]:hover {
-    background: rgba(20, 32, 52, 0.60);
-
-    box-shadow:
-        0 0 0 1px rgba(56, 189, 248, 0.12),
-        0 8px 30px rgba(56, 189, 248, 0.05);
-}
-
-select:focus,
-input[type="search"]:focus {
-    border-color: rgba(56, 189, 248, 0.7);
-
-    box-shadow:
-        0 0 0 3px rgba(56, 189, 248, 0.08);
-}
-
-/* =====================================================
-   GRAF
-===================================================== */
-
-.chart-container {
-    margin-top: 25px;
-
-    padding: 30px;
-
-    border-radius: 16px;
-
-    min-height: 440px;
-}
-
-.chart-heading {
-    display: flex;
-
-    justify-content: space-between;
-    align-items: center;
-
-    gap: 15px;
-
-    margin-bottom: 25px;
-}
-
-.chart-heading h3 {
-    font-size: 18px;
-}
-
-.chart-heading p {
-    color: #94a3b8;
-
-    font-size: 12px;
-
-    margin-top: 7px;
-}
-
-.chart-heading span {
-    color: #38bdf8;
-
-    font-size: 11px;
-
-    font-weight: 700;
-}
-
-#developmentChart {
-    width: 100%;
-    height: 320px;
-
-    display: block;
-
-    overflow: visible;
-}
-
-#developmentChart text {
-    font-family: Inter, Arial, sans-serif;
-}
-
-.chart-legend {
-    display: flex;
-
-    gap: 25px;
-
-    margin-top: 20px;
-
-    color: #aab7ca;
-
-    font-size: 12px;
-}
-
-.legend-dot {
-    display: inline-block;
-
-    width: 9px;
-    height: 9px;
-
-    border-radius: 50%;
-
-    margin-right: 7px;
-}
-
-.blue-dot {
     background: #38bdf8;
+    color: #07111e;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s ease, background .2s ease;
+}
+.button:hover { background: #ffffff; transform: translateY(-2px); }
+
+main { width: 100%; max-width: 1200px; margin: 0 auto; padding: 30px; }
+section { padding: 65px 0; }
+.section-label { color: #38bdf8; font-size: 11px; letter-spacing: 3px; font-weight: 800; margin-bottom: 12px; }
+section h2 { color: #f8fafc; font-size: 34px; font-weight: 800; margin-bottom: 15px; }
+.section-description { color: #cbd5e1; line-height: 1.7; margin-bottom: 30px; max-width: 720px; }
+
+.overview-card, .selectors, .chart-container, .card, .athlete-card, #about, .legal-page {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(20, 31, 50, .78), rgba(10, 18, 32, .68));
+    border: 1px solid rgba(148, 163, 184, .18);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .2);
 }
 
-.orange-dot {
-    background: #fb923c;
-}
+.overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-top: 30px; }
+.overview-card { padding: 25px; border-radius: 16px; }
+.overview-card span, .overview-card small { display: block; color: #cbd5e1; }
+.overview-card span { font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+.overview-card strong { display: block; font-size: 38px; margin: 12px 0 5px; color: #38bdf8; }
+.overview-card small { font-size: 12px; }
 
-/* =====================================================
-   STATISTIKK
-===================================================== */
-
-.cards {
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 20px;
-}
-
-.card {
-    padding: 30px;
-
-    border-radius: 16px;
-
-    min-width: 0;
-
-    transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-
-    border-color: rgba(56, 189, 248, 0.30);
-
-    box-shadow:
-        0 20px 55px rgba(0, 0, 0, 0.25),
-        0 0 35px rgba(56, 189, 248, 0.04);
-}
-
-.card p {
-    color: #94a3b8;
-
-    font-size: 11px;
-    font-weight: 700;
-
-    letter-spacing: 1px;
-}
-
-.card h3 {
-    font-size: 22px;
-
-    margin: 18px 0 12px;
-
-    overflow-wrap: anywhere;
-}
-
-.card span {
-    color: #38bdf8;
-
-    font-size: 12px;
-}
-
-.orange-card span {
-    color: #fb923c;
-}
-
-/* =====================================================
-   UTØVEROVERSIKT
-===================================================== */
-
-#athleteSearch {
+.selectors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 25px; border-radius: 16px; }
+label { display: block; color: #cbd5e1; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+select, input[type="search"] {
     width: 100%;
-    max-width: 450px;
-
-    margin-bottom: 30px;
+    padding: 14px;
+    background: rgba(15, 25, 42, .85);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 9px;
+    font-size: 14px;
 }
 
-.athlete-grid {
-    display: grid;
+.chart-container { margin-top: 25px; padding: 30px; border-radius: 16px; }
+.chart-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 20px; }
+.chart-heading h3 { font-size: 18px; }
+.chart-heading p { color: #cbd5e1; font-size: 13px; margin-top: 6px; }
+.chart-heading span { color: #38bdf8; font-size: 11px; font-weight: 700; }
+#developmentChart { width: 100%; height: 320px; display: block; overflow: visible; }
+.chart-legend { display: flex; gap: 25px; margin-top: 18px; color: #e2e8f0; font-size: 13px; }
+.legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; }
+.blue-dot { background: #38bdf8; }
+.orange-dot { background: #fb923c; }
 
-    grid-template-columns: repeat(2, 1fr);
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { padding: 28px; border-radius: 16px; min-width: 0; }
+.card p { color: #cbd5e1; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+.card h3 { font-size: 22px; margin: 16px 0 10px; overflow-wrap: anywhere; }
+.card span { color: #38bdf8; font-size: 13px; }
+.orange-card span { color: #fb923c; }
 
-    gap: 12px;
-}
-
-.group-heading {
-    grid-column: 1 / -1;
-
-    color: #38bdf8;
-
-    font-size: 17px;
-
-    margin-top: 30px;
-    margin-bottom: 8px;
-}
-
+#athleteSearch { width: 100%; max-width: 450px; margin-bottom: 25px; }
+.athlete-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.group-heading { grid-column: 1 / -1; color: #38bdf8; font-size: 17px; margin-top: 22px; margin-bottom: 6px; }
 .athlete-card {
     display: flex;
-
     align-items: center;
     justify-content: space-between;
-
     gap: 12px;
-
     padding: 18px;
-
     border-radius: 13px;
-
-    transition:
-        transform 0.22s ease,
-        border-color 0.22s ease,
-        background 0.22s ease,
-        box-shadow 0.22s ease;
 }
-
-.athlete-card:hover {
-    transform: translateY(-2px);
-
-    border-color: rgba(56, 189, 248, 0.30);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(25, 40, 64, 0.78),
-            rgba(10, 18, 32, 0.62)
-        );
-}
-
-.athlete-card strong {
-    font-size: 13px;
-}
-
-.athlete-card span {
-    color: #94a3b8;
-
-    font-size: 10px;
-}
-
+.athlete-card strong { display: block; font-size: 14px; margin-bottom: 4px; }
+.athlete-card span { color: #cbd5e1; font-size: 12px; }
+.athlete-card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .athlete-card button {
     padding: 9px 12px;
-
-    border: 1px solid rgba(148, 163, 184, 0.18);
-
-    background: rgba(4, 10, 20, 0.55);
-
+    border: 1px solid rgba(56, 189, 248, .4);
+    background: rgba(4, 10, 20, .75);
     color: #38bdf8;
-
     border-radius: 7px;
-
     cursor: pointer;
-
-    font-size: 10px;
-    font-weight: 700;
-
-    white-space: nowrap;
-
-    position: relative;
-    overflow: hidden;
-
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-
-    transition:
-        background 0.2s ease,
-        color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-.athlete-card button:hover {
-    background: #38bdf8;
-
-    color: #07111e;
-
-    box-shadow:
-        0 5px 20px rgba(56, 189, 248, 0.18);
-}
-
-/* =====================================================
-   OM PROSJEKTET
-===================================================== */
-
-#about {
-    padding: 45px;
-
-    border-radius: 16px;
-}
-
-#about p {
-    max-width: 700px;
-
-    color: #aab7ca;
-
-    line-height: 1.9;
-}
-
-.fis-link {
-    display: inline-block;
-
-    margin-top: 25px;
-
-    color: #38bdf8;
-
     font-size: 12px;
-    font-weight: 800;
-
-    text-decoration: none;
-
-    transition:
-        color 0.2s ease,
-        transform 0.2s ease;
+    font-weight: 700;
+    white-space: nowrap;
 }
+.athlete-card button:hover { background: #38bdf8; color: #07111e; }
 
-.fis-link:hover {
-    color: white;
-
-    transform: translateX(3px);
-}
-
-#about .data-note {
-    margin-top: 20px;
-
-    font-size: 11px;
-
-    color: #64748b;
-}
-
-/* =====================================================
-   FOOTER
-===================================================== */
+#about, .legal-page { padding: 40px; border-radius: 16px; }
+#about p, .legal-page p, .legal-page li { max-width: 760px; color: #cbd5e1; line-height: 1.8; margin-bottom: 14px; }
+.legal-page h1 { font-size: 32px; margin-bottom: 18px; }
+.legal-page h2 { font-size: 20px; margin-top: 28px; margin-bottom: 10px; }
+.legal-page ul { margin-left: 20px; margin-bottom: 18px; }
+.legal-page a { color: #38bdf8; }
+.fis-link { display: inline-block; margin-top: 16px; color: #38bdf8; font-size: 13px; font-weight: 800; text-decoration: none; }
+.fis-link:hover { color: #ffffff; }
+#about .data-note { margin-top: 18px; font-size: 12px; color: #cbd5e1; }
 
 footer {
     text-align: center;
-
-    padding: 35px;
-
-    border-top: 1px solid rgba(148, 163, 184, 0.10);
-
-    color: #64748b;
-
-    font-size: 11px;
-
+    padding: 35px 20px;
+    border-top: 1px solid rgba(148, 163, 184, .18);
+    color: #cbd5e1;
+    font-size: 12px;
     letter-spacing: 1px;
 }
+.footer-links { margin-top: 14px; display: flex; justify-content: center; gap: 22px; }
+.footer-links a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+.footer-links a:hover { text-decoration: underline; }
 
-/* =====================================================
-   THEME TOGGLE / KNAPPER
-===================================================== */
-
-.theme-toggle {
-    position: relative;
-    overflow: hidden;
-
-    cursor: pointer;
-
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-}
-
-/* =====================================================
-   KNAPP / GLASS GLANS
-===================================================== */
-
-.button::after,
-.theme-toggle::after,
-.athlete-card button::after {
-    content: "";
-
-    position: absolute;
-
-    top: -80%;
-    left: -100%;
-
-    width: 50%;
-    height: 250%;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            rgba(255, 255, 255, 0.35),
-            transparent
-        );
-
-    transform: rotate(20deg);
-
-    transition: left 0.6s ease;
-
-    pointer-events: none;
-}
-
-.button:hover::after,
-.theme-toggle:hover::after,
-.athlete-card button:hover::after {
-    left: 140%;
-}
-
-/* =====================================================
-   RIPPLE / DRÅPE-EFFEKT
-===================================================== */
-
-.ripple {
-    position: absolute;
-
-    width: 10px;
-    height: 10px;
-
-    border-radius: 50%;
-
-    background: rgba(56, 189, 248, 0.45);
-
-    transform: translate(-50%, -50%) scale(0);
-
-    animation: rippleEffect 0.8s ease-out;
-
-    pointer-events: none;
-
-    box-shadow:
-        0 0 20px rgba(56, 189, 248, 0.25),
-        0 0 40px rgba(56, 189, 248, 0.12);
-}
-
-@keyframes rippleEffect {
-
-    0% {
-        width: 10px;
-        height: 10px;
-
-        opacity: 0.8;
-
-        transform:
-            translate(-50%, -50%)
-            scale(0);
-    }
-
-    50% {
-        opacity: 0.35;
-    }
-
-    100% {
-        width: 450px;
-        height: 450px;
-
-        opacity: 0;
-
-        transform:
-            translate(-50%, -50%)
-            scale(1);
-    }
-}
-
-/* =====================================================
-   LIGHT MODE
-===================================================== */
-
+/* Lys modus */
 body.light-mode {
-    background:
-        radial-gradient(
-            circle at 20% 0%,
-            rgba(56, 189, 248, 0.08),
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at 80% 20%,
-            rgba(56, 189, 248, 0.05),
-            transparent 30%
-        ),
-        #f4f7fb;
-
+    background: #f4f7fb;
     color: #0f172a;
 }
-
-/* NAV */
-
 body.light-mode nav {
-    background: rgba(255, 255, 255, 0.58);
-
-    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-
-    backdrop-filter: blur(30px) saturate(170%);
-    -webkit-backdrop-filter: blur(30px) saturate(170%);
+    background: rgba(255, 255, 255, .88);
+    border-bottom: 1px solid rgba(15, 23, 42, .12);
 }
-
-body.light-mode nav h2 {
-    color: #0f172a;
-}
-
-body.light-mode nav a {
-    color: #475569;
-}
-
-body.light-mode nav a:hover {
-    color: #0284c7;
-}
-
-/* HERO */
-
+body.light-mode nav h2, body.light-mode section h2, body.light-mode .legal-page h1, body.light-mode .legal-page h2 { color: #0f172a; }
+body.light-mode nav a { color: #334155; }
+body.light-mode .theme-toggle { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
 body.light-mode .hero {
-    background:
-        linear-gradient(
-            90deg,
-            rgba(244, 247, 251, 0.94) 0%,
-            rgba(244, 247, 251, 0.78) 30%,
-            rgba(244, 247, 251, 0.30) 58%,
-            rgba(244, 247, 251, 0.05) 100%
-        ),
-        linear-gradient(
-            0deg,
-            rgba(244, 247, 251, 0.55),
-            transparent 45%
-        ),
-        url("hero-alpinist.png");
-
+    background: linear-gradient(90deg, rgba(244, 247, 251, .96) 0%, rgba(244, 247, 251, .84) 40%, rgba(244, 247, 251, .45) 100%),
+                url("hero-alpinist.png");
     background-size: cover;
     background-position: center 55%;
 }
-
-body.light-mode .hero h1 {
+body.light-mode .hero h1 { color: #0f172a; }
+body.light-mode .hero p, body.light-mode .hero-tag, body.light-mode .section-description,
+body.light-mode .overview-card span, body.light-mode .overview-card small,
+body.light-mode label, body.light-mode .chart-heading p, body.light-mode .chart-legend,
+body.light-mode .card p, body.light-mode .athlete-card span, body.light-mode #about p,
+body.light-mode .legal-page p, body.light-mode .legal-page li, body.light-mode footer {
+    color: #334155;
+}
+body.light-mode .overview-card, body.light-mode .selectors, body.light-mode .chart-container,
+body.light-mode .card, body.light-mode .athlete-card, body.light-mode #about, body.light-mode .legal-page {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, .12);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .06);
+}
+body.light-mode select, body.light-mode input[type="search"] {
+    background: #f8fafc;
     color: #0f172a;
+    border-color: #94a3b8;
 }
+body.light-mode .athlete-card button { background: #e0f2fe; color: #0369a1; border-color: #0284c7; }
+body.light-mode .athlete-card button:hover { background: #0284c7; color: #ffffff; }
+body.light-mode .fis-link, body.light-mode .footer-links a, body.light-mode .legal-page a { color: #0369a1; }
 
-body.light-mode .hero p {
-    color: #475569;
+/* Responsivt design */
+@media (max-width: 900px) {
+    .overview, .selectors, .cards, .athlete-grid { grid-template-columns: 1fr; }
+    .hero { padding: 70px 6%; min-height: 500px; }
+    main { padding: 20px; }
 }
-
-body.light-mode .hero-tag {
-    color: #64748b;
-}
-
-body.light-mode .button {
-    background: #38bdf8;
-    color: #07111e;
-}
-
-body.light-mode .button:hover {
-    background: #0f172a;
-    color: white;
-}
-
-/* SEKSJONER */
-
-body.light-mode section h2 {
-    color: #0f172a;
-}
-
-body.light-mode .section-description {
-    color: #64748b;
-}
-
-/* GLASS-KORT */
-
-body.light-mode .overview-card,
-body.light-mode .selectors,
-body.light-mode .chart-container,
-body.light-mode .card,
-body.light-mode .athlete-card,
-body.light-mode #about {
-    background:
-        rgba(255, 255, 255, 0.48);
-
-    border: 1px solid rgba(255, 255, 255, 0.8);
-
-    backdrop-filter: blur(25px) saturate(150%);
-    -webkit-backdrop-filter: blur(25px) saturate(150%);
-
-    box-shadow:
-        0 20px 60px rgba(15, 23, 42, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.90),
-        inset 0 -1px 0 rgba(15, 23, 42, 0.03);
-}
-
-/* OVERSIKT */
-
-body.light-mode .overview-card span,
-body.light-mode .overview-card small {
-    color: #64748b;
-}
-
-body.light-mode .overview-card:hover {
-    border-color: rgba(2, 132, 199, 0.35);
-
-    box-shadow:
-        0 18px 50px rgba(15, 23, 42, 0.10),
-        0 0 35px rgba(56, 189, 248, 0.06);
-}
-
-/* INPUTS */
-
-body.light-mode label {
-    color: #64748b;
-}
-
-body.light-mode select,
-body.light-mode input[type="search"] {
-    background: rgba(255, 255, 255, 0.55);
-
-    color: #0f172a;
-
-    border: 1px solid rgba(15, 23, 42, 0.10);
-
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-}
-
-body.light-mode select:hover,
-body.light-mode input[type="search"]:hover {
-    background: rgba(255, 255, 255, 0.75);
-}
-
-body.light-mode select:focus,
-body.light-mode input[type="search"]:focus {
-    border-color: rgba(2, 132, 199, 0.70);
-
-    box-shadow:
-        0 0 0 3px rgba(2, 132, 199, 0.08);
-}
-
-/* GRAF */
-
-body.light-mode .chart-heading h3 {
-    color: #0f172a;
-}
-
-body.light-mode .chart-heading p {
-    color: #64748b;
-}
-
-body.light-mode .chart-legend {
-    color: #475569;
-}
-
-/* STATISTIKK */
-
-body.light-mode .card p {
-    color: #64748b;
-}
-
-body.light-mode .card h3 {
-    color: #0f172a;
-}
-
-/* UTØVERE */
-
-body.light-mode .athlete-card strong {
-    color: #0f172a;
-}
-
-body.light-mode .athlete-card span {
-    color: #64748b;
-}
-
-body.light-mode .athlete-card:hover {
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.82),
-            rgba(241, 245, 249, 0.70)
-        );
-}
-
-body.light-mode .athlete-card button {
-    background: rgba(241, 245, 249, 0.80);
-
-    color: #0284c7;
-
-    border-color: rgba(15, 23, 42, 0.12);
-}
-
-body.light-mode .athlete-card button:hover {
-    background: #38bdf8;
-
-    color: #07111e;
-}
-
-/* OM */
-
-body.light-mode #about p {
-    color: #475569;
-}
-
-body.light-mode #about .data-note {
-    color: #64748b;
-}
-
-body.light-mode .fis-link:hover {
-    color: #0f172a;
-}
-
-/* FOOTER */
-
-body.light-mode footer {
-    border-top-color: rgba(15, 23, 42, 0.10);
-
-    color: #64748b;
-}
-
-/* RIPPLE */
-
-body.light-mode .ripple {
-    background: rgba(2, 132, 199, 0.22);
-
-    box-shadow:
-        0 0 20px rgba(2, 132, 199, 0.15),
-        0 0 40px rgba(2, 132, 199, 0.08);
-}
-
-/* =====================================================
-   TABLET
-===================================================== */
-
-@media (max-width: 800px) {
-
-    nav {
-        padding: 20px;
-
-        align-items: flex-start;
-
-        gap: 20px;
-
-        flex-direction: column;
-    }
-
-    nav div {
-        display: flex;
-
-        flex-wrap: wrap;
-
-        gap: 12px;
-    }
-
-    nav a {
-        margin: 0;
-    }
-
-    .ntg-logo img {
-        width: 100px;
-    }
-
-    .hero {
-        min-height: 500px;
-
-        padding: 90px 25px;
-    }
-
-    .hero h1 {
-        letter-spacing: -2px;
-    }
-
-    main {
-        padding: 20px;
-    }
-
-    .overview,
-    .selectors,
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    .athlete-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .athlete-card {
-        flex-wrap: wrap;
-    }
-
-    .chart-container {
-        padding: 20px;
-    }
-
-    #about {
-        padding: 30px;
-    }
-}
-
-/* =====================================================
-   MOBIL / IPHONE
-===================================================== */
-
-@media (max-width: 600px) {
-
-    /* NAV */
-
-    nav {
-        min-height: auto;
-
-        padding:
-            max(14px, env(safe-area-inset-top))
-            18px
-            14px
-            18px;
-
-        gap: 14px;
-
-        background: rgba(8, 13, 24, 0.78);
-
-        backdrop-filter: blur(24px) saturate(150%);
-        -webkit-backdrop-filter: blur(24px) saturate(150%);
-    }
-
-    body.light-mode nav {
-        background: rgba(255, 255, 255, 0.72);
-
-        backdrop-filter: blur(24px) saturate(160%);
-        -webkit-backdrop-filter: blur(24px) saturate(160%);
-    }
-
-    nav h2 {
-        font-size: 17px;
-
-        letter-spacing: 1.5px;
-    }
-
-    nav div {
-        width: 100%;
-
-        display: flex;
-
-        align-items: center;
-
-        gap: 7px;
-
-        overflow-x: auto;
-        overflow-y: hidden;
-
-        scrollbar-width: none;
-
-        -webkit-overflow-scrolling: touch;
-    }
-
-    nav div::-webkit-scrollbar {
-        display: none;
-    }
-
-    nav a {
-        flex: 0 0 auto;
-
-        margin: 0;
-
-        padding: 9px 11px;
-
-        font-size: 11px;
-
-        white-space: nowrap;
-
-        border-radius: 999px;
-
-        background: rgba(148, 163, 184, 0.06);
-
-        border: 1px solid rgba(148, 163, 184, 0.08);
-    }
-
-    body.light-mode nav a {
-        background: rgba(15, 23, 42, 0.04);
-
-        border-color: rgba(15, 23, 42, 0.07);
-    }
-
-    .theme-toggle {
-        flex: 0 0 auto;
-
-        margin-left: 0;
-
-        padding: 9px 12px;
-
-        font-size: 10px;
-
-        border-radius: 999px;
-    }
-
-    /* HERO */
-
-    .hero {
-        min-height: 680px;
-
-        padding:
-            90px 24px
-            max(55px, env(safe-area-inset-bottom))
-            24px;
-
-        justify-content: flex-end;
-
-        background-position: 63% center;
-    }
-
-    .hero::after {
-        background:
-            linear-gradient(
-                180deg,
-                rgba(8, 13, 24, 0.02) 20%,
-                rgba(8, 13, 24, 0.35) 48%,
-                rgba(8, 13, 24, 0.92) 100%
-            );
-    }
-
-    body.light-mode .hero::after {
-        background:
-            linear-gradient(
-                180deg,
-                rgba(244, 247, 251, 0.02) 20%,
-                rgba(244, 247, 251, 0.25) 48%,
-                rgba(244, 247, 251, 0.82) 100%
-            );
-    }
-
-    .hero p:first-child {
-        font-size: 10px;
-
-        letter-spacing: 3px;
-
-        margin-bottom: 5px;
-    }
-
-    .hero h1 {
-        font-size: clamp(48px, 16vw, 76px);
-
-        line-height: 0.90;
-
-        letter-spacing: -3px;
-
-        margin: 16px 0;
-    }
-
-    .hero p {
-        max-width: 340px;
-
-        font-size: 13px;
-
-        line-height: 1.7;
-    }
-
-    .button {
-        width: 100%;
-
-        max-width: 320px;
-
-        min-height: 50px;
-
-        margin-top: 24px;
-
-        padding: 15px 18px;
-
-        text-align: center;
-    }
-
-    .hero-tag {
-        margin-top: 28px;
-
-        font-size: 9px;
-
-        letter-spacing: 2px;
-    }
-
-    /* MAIN */
-
-    main {
-        width: 100%;
-
-        padding:
-            10px
-            16px
-            max(40px, env(safe-area-inset-bottom))
-            16px;
-    }
-
-    section {
-        padding: 48px 0;
-    }
-
-    .section-label {
-        font-size: 10px;
-
-        letter-spacing: 2.5px;
-
-        margin-bottom: 10px;
-    }
-
-    section h2 {
-        font-size: 29px;
-
-        line-height: 1.05;
-
-        letter-spacing: -1px;
-    }
-
-    .section-description {
-        font-size: 13px;
-
-        line-height: 1.65;
-
-        margin-bottom: 22px;
-    }
-
-    /* OVERSIKT */
-
-    .overview {
-        grid-template-columns: 1fr;
-
-        gap: 12px;
-
-        padding-top: 20px;
-    }
-
-    .overview-card {
-        padding: 21px;
-
-        min-height: 120px;
-
-        border-radius: 17px;
-    }
-
-    .overview-card strong {
-        font-size: 34px;
-
-        margin: 9px 0 4px;
-    }
-
-    /* SAMMENLIGNING */
-
-    .selectors {
-        grid-template-columns: 1fr;
-
-        gap: 13px;
-
-        padding: 17px;
-
-        border-radius: 17px;
-    }
-
-    label {
-        font-size: 10px;
-
-        margin-bottom: 8px;
-    }
-
-    select,
-    input[type="search"] {
-        min-height: 50px;
-
-        padding: 13px 14px;
-
-        font-size: 14px;
-
-        border-radius: 11px;
-
-        appearance: none;
-        -webkit-appearance: none;
-    }
-
-    /* GRAF */
-
-    .chart-container {
-        margin-top: 14px;
-
-        padding: 18px 14px;
-
-        min-height: 390px;
-
-        border-radius: 17px;
-    }
-
-    .chart-heading {
-        display: block;
-
-        margin-bottom: 18px;
-    }
-
-    .chart-heading h3 {
-        font-size: 17px;
-    }
-
-    .chart-heading p {
-        font-size: 11px;
-
-        margin-top: 6px;
-    }
-
-    .chart-heading span {
-        display: inline-block;
-
-        margin-top: 10px;
-
-        font-size: 9px;
-
-        letter-spacing: 1px;
-    }
-
-    #developmentChart {
-        width: 100%;
-
-        height: 260px;
-
-        min-height: 0;
-    }
-
-    .chart-legend {
-        gap: 15px;
-
-        flex-wrap: wrap;
-
-        margin-top: 14px;
-
-        font-size: 10px;
-    }
-
-    /* STATISTIKK */
-
-    .cards {
-        grid-template-columns: 1fr;
-
-        gap: 12px;
-    }
-
-    .card {
-        padding: 22px;
-
-        min-height: 130px;
-
-        border-radius: 17px;
-    }
-
-    .card h3 {
-        font-size: 20px;
-
-        margin: 13px 0 9px;
-    }
-
-    /* UTØVERE */
-
-    #athleteSearch {
-        width: 100%;
-
-        max-width: none;
-
-        margin-bottom: 18px;
-    }
-
-    .athlete-grid {
-        grid-template-columns: 1fr;
-
-        gap: 10px;
-    }
-
-    .group-heading {
-        font-size: 15px;
-
-        margin-top: 24px;
-
-        margin-bottom: 7px;
-    }
-
-    .athlete-card {
-        min-height: 66px;
-
-        padding: 14px;
-
-        border-radius: 14px;
-    }
-
-    .athlete-card strong {
-        font-size: 12px;
-    }
-
-    .athlete-card span {
-        font-size: 9px;
-    }
-
-    .athlete-card button {
-        min-height: 40px;
-
-        padding: 9px 12px;
-
-        border-radius: 9px;
-    }
-
-    /* OM */
-
-    #about {
-        padding: 27px 21px;
-
-        border-radius: 17px;
-    }
-
-    #about p {
-        font-size: 13px;
-
-        line-height: 1.8;
-    }
-
-    .fis-link {
-        font-size: 10px;
-
-        line-height: 1.6;
-    }
-
-    /* FOOTER */
-
-    footer {
-        padding:
-            28px 20px
-            max(28px, env(safe-area-inset-bottom))
-            20px;
-
-        font-size: 9px;
-
-        line-height: 1.7;
-    }
-
-    /* GLASS PÅ MOBIL */
-
-    .overview-card,
-    .selectors,
-    .chart-container,
-    .card,
-    .athlete-card,
-    #about {
-        backdrop-filter: blur(22px) saturate(150%);
-        -webkit-backdrop-filter: blur(22px) saturate(150%);
-    }
-}
-
-/* =====================================================
-   VELDIG SMÅ TELEFONER
-===================================================== */
-
-@media (max-width: 380px) {
-
-    nav {
-        padding-left: 14px;
-        padding-right: 14px;
-    }
-
-    nav h2 {
-        font-size: 16px;
-    }
-
-    nav a {
-        font-size: 10px;
-
-        padding: 8px 10px;
-    }
-
-    .hero {
-        min-height: 620px;
-
-        padding-left: 20px;
-        padding-right: 20px;
-
-        background-position: 61% center;
-    }
-
-    .hero h1 {
-        font-size: 45px;
-
-        letter-spacing: -2.5px;
-    }
-
-    .hero p {
-        font-size: 12px;
-    }
-
-    main {
-        padding-left: 13px;
-        padding-right: 13px;
-    }
-
-    section h2 {
-        font-size: 27px;
-    }
-
-    .overview-card,
-    .card {
-        padding: 19px;
-    }
-}
-
-/* =====================================================
-   TOUCH
-===================================================== */
-
-@media (hover: none) and (pointer: coarse) {
-
-    .overview-card:hover,
-    .card:hover,
-    .athlete-card:hover {
-        transform: none;
-    }
-
-    nav a,
-    .theme-toggle,
-    .athlete-card button,
-    .button {
-        min-height: 44px;
-    }
-
-    button,
-    .button,
-    nav a,
-    .athlete-card {
-        -webkit-tap-highlight-color: transparent;
-    }
-}
-
-/* =====================================================
-   REDUSERT BEVEGELSE
-===================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto;
-    }
-
-    .overview-card,
-    .card,
-    .athlete-card,
-    .button,
-    .ntg-logo img,
-    nav a {
-        transition: none;
-    }
-
-    .ripple {
-        animation: none;
-    }
-}
-
-/* =====================================================
-   IOS SAFE AREA
-===================================================== */
-
-@supports (padding: max(0px)) {
-
-    nav {
-        padding-left: max(18px, env(safe-area-inset-left));
-        padding-right: max(18px, env(safe-area-inset-right));
-    }
-
-    main {
-        padding-left: max(16px, env(safe-area-inset-left));
-        padding-right: max(16px, env(safe-area-inset-right));
-    }
-
-    footer {
-        padding-bottom: max(28px, env(safe-area-inset-bottom));
-    }
-}
-```
