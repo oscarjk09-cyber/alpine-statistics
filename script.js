@@ -1,7 +1,7 @@
 const athletes = {
     // 2. KLASSE
 
-  kari: {
+    kari: {
         name: "Kári Freyr Orrason",
         group: "2. klasse",
         fisCode: "250506",
@@ -44,12 +44,11 @@ const athletes = {
         ]
     },
 
-   iris: {
+    iris: {
         name: "Iris Heidarsdottir",
         group: "2. klasse",
         seasons: {},
         lists: [
-            // SL: null = ingen poeng i denne listen ("---" hos FIS)
             { season: "2025/26", list: 13, SL: null, GS: 154.47 },
             { season: "2025/26", list: 14, SL: null, GS: 154.47 },
             { season: "2025/26", list: 15, SL: null, GS: 154.47 },
@@ -63,6 +62,7 @@ const athletes = {
             { season: "2026/27", list: 0, SL: 140.92, GS: 128.06 }
         ]
     },
+
     oscar: {
         name: "Oscar Johansson Krigstrøm",
         group: "2. klasse",
@@ -87,7 +87,6 @@ const athletes = {
         group: "2. klasse",
         seasons: {},
         lists: [
-            // GS: null = ingen poeng ("---" hos FIS)
             { season: "2025/26", list: 13, SL: 205.06, GS: null },
             { season: "2025/26", list: 14, SL: 205.06, GS: null },
             { season: "2025/26", list: 15, SL: 205.06, GS: null },
@@ -125,7 +124,7 @@ const athletes = {
 
     // 3. KLASSE
 
-   teodor: {
+    teodor: {
         name: "Teodor Aarnes",
         group: "3. klasse",
         fisCode: "423078",
@@ -173,7 +172,7 @@ const athletes = {
         ]
     },
 
-  christiane: {
+    christiane: {
         name: "Christiane Thorvik Furseth",
         group: "3. klasse",
         seasons: {},
@@ -199,7 +198,6 @@ const athletes = {
         seasons: {
             "2026/27": { SL: 80.57, GS: 69.27 }
         },
-        // Én rad per FIS-liste. list: 0 = Base List.
         lists: [
             { season: "2025/26", list: 13, SL: 105.54, GS: 83.84 },
             { season: "2025/26", list: 14, SL: 105.54, GS: 83.84 },
@@ -235,7 +233,7 @@ const athletes = {
         ]
     },
 
-  andreasOvreseth: {
+    andreasOvreseth: {
         name: "Andreas Øvreseth Strøm",
         group: "3. klasse",
         seasons: {},
@@ -273,7 +271,7 @@ const athletes = {
         ]
     },
 
-  mathilde: {
+    mathilde: {
         name: "Mathilde Liland Vik",
         group: "3. klasse",
         seasons: {},
@@ -298,7 +296,6 @@ const athletes = {
         name: "Ludvig Seterås Stinessen",
         group: "Medtrenende",
         seasons: {},
-        // Liste 1 i hver sesong og Base List 2024 mangler (ikke på skjermbildene)
         lists: [
             { season: "2023/24", list: 2, SL: 97.91, GS: 88.88 },
             { season: "2023/24", list: 6, SL: 97.91, GS: 88.88 },
@@ -335,12 +332,11 @@ const athletes = {
         seasons: {}
     },
 
-  mathea: {
+    mathea: {
         name: "Mathea Trillhus",
         group: "Medtrenende",
         fisCode: "426528",
         seasons: {},
-        // Liste 1 i hver sesong og Base List 2024 mangler (ikke på skjermbildene)
         lists: [
             { season: "2023/24", list: 2, SL: 92.95, GS: 94.49 },
             { season: "2023/24", list: 3, SL: 92.95, GS: 94.49 },
@@ -361,7 +357,7 @@ const athletes = {
             { season: "2024/25", list: 18, SL: 50.77, GS: 31.52 },
             { season: "2024/25", list: 19, SL: 48.94, GS: 31.52 },
             { season: "2025/26", list: 8, SL: 48.94, GS: 31.52 },
-            { season: "2025/26", list: 9, SL: 48.94, GS: 31.52 },      
+            { season: "2025/26", list: 9, SL: 48.94, GS: 31.52 },
             { season: "2025/26", list: 19, SL: 48.94, GS: 31.52 },
             { season: "2025/26", list: 20, SL: 48.94, GS: 31.52 },
             { season: "2025/26", list: 21, SL: 48.94, GS: 31.52 },
@@ -369,7 +365,8 @@ const athletes = {
             { season: "2026/27", list: 0, SL: 53.83, GS: 34.67 }
         ]
     },
-  heine: {
+
+    heine: {
         name: "Heine Moen",
         group: "Medtrenende",
         fisCode: "423066",
@@ -377,7 +374,6 @@ const athletes = {
             "2024/25": { SL: 55.36, GS: 69.25 },
             "2026/27": { SL: 50.90, GS: 59.54 }
         },
-        // Liste 1 i hver sesong og Base List 2025 mangler (ikke på skjermbildene)
         lists: [
             { season: "2024/25", list: 2, SL: 94.22, GS: 105.61 },
             { season: "2024/25", list: 3, SL: 94.22, GS: 105.61 },
@@ -414,7 +410,6 @@ const athletes = {
             "2025/26": { SL: 46.47, GS: 66.58 },
             "2026/27": { SL: 54.02, GS: 72.76 }
         },
-        // Liste 1 i hver sesong og Base List 2025 mangler (ikke på skjermbildene)
         lists: [
             { season: "2024/25", list: 2, SL: 79.21, GS: 73.96 },
             { season: "2024/25", list: 16, SL: 71.37, GS: 73.96 },
@@ -440,17 +435,14 @@ const athletes = {
 
 
 // ELEMENTER
-
 const select1 = document.getElementById("athlete1");
 const select2 = document.getElementById("athlete2");
 const discipline = document.getElementById("discipline");
 const svg = document.getElementById("developmentChart");
-
 const colors = ["#38bdf8", "#fb923c"];
 
 
-// POENG FRA history.json (valgfritt, fylles av oppdateringsskriptet)
-
+// POENG FRA history.json (valgfritt)
 let history = {};
 
 async function loadHistory() {
@@ -458,15 +450,12 @@ async function loadHistory() {
         const res = await fetch("history.json", { cache: "no-store" });
         history = (await res.json()).athletes || {};
     } catch {
-        history = {}; // fungerer fortsatt med listene i denne filen
+        history = {};
     }
 }
 
 
 // HENT POENG
-// Hvert punkt = én FIS-liste. Lister fra "lists" og history.json slås sammen.
-// Gamle sesongtall ("seasons") brukes bare hvis utøveren ikke har noen lister.
-
 function getResults(athlete, type) {
     const merged = new Map();
 
@@ -481,7 +470,6 @@ function getResults(athlete, type) {
 
     if (merged.size) {
         items = [...merged.values()].map(h => ({
-            // "date" er en sorteringsnøkkel: sesong + listenummer
             date: `${h.season}-${String(h.list).padStart(2, "0")}`,
             label: h.list === 0
                 ? `Base ${h.season.slice(2)}`
@@ -506,11 +494,9 @@ function getResults(athlete, type) {
 }
 
 
-// FYLL UT VELGERNE
-
+// FYLL UT VELGERNE OG TELLERE
 function populateSelectors() {
     const entries = Object.entries(athletes);
-
     const sorted = entries.sort((a, b) =>
         a[1].name.localeCompare(b[1].name, "no")
     );
@@ -530,21 +516,31 @@ function populateSelectors() {
     });
 
     select1.value = "oscar";
-    select2.value = "aina";
+    if (!select1.value) select1.selectedIndex = 0;
 
-    // Aina er ikke med i denne databasen.
-    // Velg første tilgjengelige utøver i stedet.
-    if (!select2.value) {
-        select2.selectedIndex = 1;
+    select2.value = "oliver";
+    if (!select2.value) select2.selectedIndex = 1;
+
+    const totalEl = document.getElementById("totalAthletes");
+    if (totalEl) totalEl.textContent = entries.length;
+
+    const studentsEl = document.getElementById("totalStudents");
+    if (studentsEl) {
+        studentsEl.textContent = entries.filter(
+            ([, a]) => a.group === "2. klasse" || a.group === "3. klasse"
+        ).length;
     }
 
-    document.getElementById("totalAthletes").textContent =
-        entries.length;
+    const coachesEl = document.getElementById("totalCoaches");
+    if (coachesEl) {
+        coachesEl.textContent = entries.filter(
+            ([, a]) => a.group === "Medtrenende"
+        ).length;
+    }
 }
 
 
 // TEGN GRAF
-
 function drawChart() {
     const a = athletes[select1.value];
     const b = athletes[select2.value];
@@ -554,8 +550,13 @@ function drawChart() {
 
     const resultsA = getResults(a, type);
     const resultsB = getResults(b, type);
-
     const all = [...resultsA, ...resultsB];
+
+    const isLight = document.body.classList.contains("light-mode");
+    const gridColor = isLight ? "#cbd5e1" : "#263449";
+    const axisTextColor = isLight ? "#334155" : "#94a3b8";
+    const valueTextColor = isLight ? "#0f172a" : "#ffffff";
+    const strokeDotBg = isLight ? "#ffffff" : "#111a2a";
 
     let html = "";
 
@@ -563,36 +564,21 @@ function drawChart() {
         svg.innerHTML = `
             <text x="450" y="165"
                 text-anchor="middle"
-                fill="#94a3b8"
+                fill="${axisTextColor}"
                 font-size="17">
                 Ingen registrerte FIS-poeng
             </text>
         `;
-
         updateStats(a, b, type);
         return;
     }
 
-    // Hver FIS-liste = ett punkt på x-aksen (sortert)
-    const years = [...new Set(
-        all.map(item => item.date)
-    )].sort();
-
-    // Teksten som vises under hver liste
-    const labelOf = Object.fromEntries(
-        all.map(item => [item.date, item.label])
-    );
-
+    const years = [...new Set(all.map(item => item.date))].sort();
+    const labelOf = Object.fromEntries(all.map(item => [item.date, item.label]));
     const values = all.map(item => item.value);
 
-    const min = Math.max(
-        0,
-        Math.floor(Math.min(...values) / 10) * 10 - 10
-    );
-
-    const max = Math.ceil(
-        Math.max(...values) / 10
-    ) * 10 + 10;
+    const min = Math.max(0, Math.floor(Math.min(...values) / 10) * 10 - 10);
+    const max = Math.ceil(Math.max(...values) / 10) * 10 + 10;
 
     const left = 75;
     const right = 870;
@@ -605,13 +591,9 @@ function drawChart() {
             : left + index * (right - left) / (years.length - 1);
 
     const y = value =>
-        bottom - (value - min) /
-        (max - min || 1) *
-        (bottom - top);
+        bottom - (value - min) / (max - min || 1) * (bottom - top);
 
-
-    // RUTENETT
-
+    // Rutenett
     for (let i = 0; i <= 4; i++) {
         const value = min + (max - min) * i / 4;
         const yy = y(value);
@@ -619,39 +601,31 @@ function drawChart() {
         html += `
             <line x1="${left}" y1="${yy}"
                 x2="${right}" y2="${yy}"
-                stroke="#263449"
+                stroke="${gridColor}"
                 stroke-dasharray="4 5"/>
-
             <text x="5" y="${yy + 4}"
-                fill="#94a3b8"
+                fill="${axisTextColor}"
                 font-size="12">
                 ${Math.round(value)}
             </text>
         `;
     }
 
-
-    // LISTER (x-aksen)
-
+    // Lister (x-aksen)
     const axisFont = years.length > 8 ? 10 : 13;
-
     years.forEach((year, i) => {
         html += `
             <text x="${x(i)}" y="310"
                 text-anchor="middle"
-                fill="#94a3b8"
+                fill="${axisTextColor}"
                 font-size="${axisFont}">
                 ${labelOf[year]}
             </text>
         `;
     });
 
-
-    // TEGN LINJER OG PUNKTER
-
     function drawLine(results, color) {
         if (!results.length) return "";
-
         let result = "";
 
         const coordinates = results.map(item => ({
@@ -660,12 +634,9 @@ function drawChart() {
             value: item.value
         }));
 
-        // Koble sammen alle listene til utøveren
         coordinates.forEach((point, i) => {
             if (i === 0) return;
-
             const previous = coordinates[i - 1];
-
             result += `
                 <line
                     x1="${previous.x}"
@@ -686,15 +657,14 @@ function drawChart() {
                     cy="${point.y}"
                     r="7"
                     fill="${color}"
-                    stroke="#111a2a"
+                    stroke="${strokeDotBg}"
                     stroke-width="3"
                 />
-
                 <text
                     x="${point.x}"
                     y="${point.y - 15}"
                     text-anchor="middle"
-                    fill="white"
+                    fill="${valueTextColor}"
                     font-size="12"
                     font-weight="bold">
                     ${point.value.toFixed(2)}
@@ -709,13 +679,11 @@ function drawChart() {
     html += drawLine(resultsB, colors[1]);
 
     svg.innerHTML = html;
-
     updateStats(a, b, type);
 }
 
 
 // OPPDATER STATISTIKK
-
 function updateStats(a, b, type) {
     const resultsA = getResults(a, type);
     const resultsB = getResults(b, type);
@@ -730,29 +698,20 @@ function updateStats(a, b, type) {
               results[results.length - 1].label + ")"
             : "Ingen registrerte poeng";
 
-    document.getElementById("points1").textContent =
-        latestText(resultsA);
-
-    document.getElementById("points2").textContent =
-        latestText(resultsB);
+    document.getElementById("points1").textContent = latestText(resultsA);
+    document.getElementById("points2").textContent = latestText(resultsB);
 
     const better = document.getElementById("better");
     const description = document.getElementById("improvementText");
 
     if (resultsA.length < 2 || resultsB.length < 2) {
         better.textContent = "Ikke tilgjengelig";
-        description.textContent =
-            "Krever minst to lister med poeng";
+        description.textContent = "Krever minst to lister med poeng";
         return;
     }
 
-    const improvementA =
-        resultsA[0].value -
-        resultsA[resultsA.length - 1].value;
-
-    const improvementB =
-        resultsB[0].value -
-        resultsB[resultsB.length - 1].value;
+    const improvementA = resultsA[0].value - resultsA[resultsA.length - 1].value;
+    const improvementB = resultsB[0].value - resultsB[resultsB.length - 1].value;
 
     if (improvementA > improvementB) {
         better.textContent = a.name;
@@ -768,25 +727,17 @@ function updateStats(a, b, type) {
 
 
 // UTØVEROVERSIKT
-
 function renderAthleteList(filter = "") {
     const container = document.getElementById("athleteList");
-
     container.innerHTML = "";
 
-    const groups = [
-        "2. klasse",
-        "3. klasse",
-        "Medtrenende"
-    ];
+    const groups = ["2. klasse", "3. klasse", "Medtrenende"];
 
     groups.forEach(group => {
         const filtered = Object.entries(athletes).filter(
-            ([id, athlete]) =>
+            ([, athlete]) =>
                 athlete.group === group &&
-                athlete.name.toLowerCase().includes(
-                    filter.toLowerCase()
-                )
+                athlete.name.toLowerCase().includes(filter.toLowerCase())
         );
 
         if (!filtered.length) return;
@@ -794,59 +745,66 @@ function renderAthleteList(filter = "") {
         const heading = document.createElement("h3");
         heading.className = "group-heading";
         heading.textContent = group;
-
         container.appendChild(heading);
 
         filtered.forEach(([id, athlete]) => {
             const card = document.createElement("div");
             card.className = "athlete-card";
 
+            const info = document.createElement("div");
             const name = document.createElement("strong");
             name.textContent = athlete.name;
 
             const label = document.createElement("span");
             label.textContent = athlete.group;
 
+            info.appendChild(name);
+            info.appendChild(label);
+
             const button = document.createElement("button");
+            button.type = "button";
             button.textContent = "Sammenlign →";
+            button.setAttribute("aria-label", `Sammenlign ${athlete.name}`);
 
             button.addEventListener("click", () => {
                 select1.value = id;
                 drawChart();
-
-                document.getElementById("compare")
-                    .scrollIntoView({
-                        behavior: "smooth"
-                    });
+                document.getElementById("compare").scrollIntoView({
+                    behavior: "smooth"
+                });
             });
 
-            card.appendChild(name);
-            card.appendChild(label);
+            card.appendChild(info);
             card.appendChild(button);
-
             container.appendChild(card);
         });
     });
 }
 
 
-// SØK
-
-document.getElementById("athleteSearch")
-    .addEventListener("input", event => {
-        renderAthleteList(event.target.value);
-    });
-
-
-// HENDELSER
+// SØK & HENDELSER
+document.getElementById("athleteSearch").addEventListener("input", event => {
+    renderAthleteList(event.target.value);
+});
 
 select1.addEventListener("change", drawChart);
 select2.addEventListener("change", drawChart);
 discipline.addEventListener("change", drawChart);
 
 
-// START
+// TEMA (uten localStorage)
+const themeToggle = document.getElementById("themeToggle");
+if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("light-mode");
+        const isLight = document.body.classList.contains("light-mode");
+        themeToggle.textContent = isLight ? "🌙 Mørk modus" : "☀️ Lys modus";
+        drawChart();
+    });
+}
 
+
+// START
 async function init() {
     await loadHistory();
     populateSelectors();
@@ -855,48 +813,3 @@ async function init() {
 }
 
 init();
-
-const themeToggle = document.getElementById("themeToggle");
-
-themeToggle.addEventListener("click", function () {
-    document.body.classList.toggle("light-mode");
-
-    if (document.body.classList.contains("light-mode")) {
-        themeToggle.textContent = "🌙 Mørk modus";
-        localStorage.setItem("theme", "light");
-    } else {
-        themeToggle.textContent = "☀️ Lys modus";
-        localStorage.setItem("theme", "dark");
-    }
-});
-
-if (localStorage.getItem("theme") === "light") {
-    document.body.classList.add("light-mode");
-    themeToggle.textContent = "🌙 Mørk modus";
-}
-/* =====================================================
-   LIQUID RIPPLE EFFECT
-===================================================== */
-
-document.addEventListener("click", function (event) {
-
-    const target = event.target.closest(
-        "button, .button, .athlete-card, .theme-toggle, select"
-    );
-
-    if (!target) return;
-
-    const rect = target.getBoundingClientRect();
-
-    const ripple = document.createElement("span");
-    ripple.classList.add("ripple");
-
-    ripple.style.left = `${event.clientX - rect.left}px`;
-    ripple.style.top = `${event.clientY - rect.top}px`;
-
-    target.appendChild(ripple);
-
-    setTimeout(() => {
-        ripple.remove();
-    }, 800);
-});
