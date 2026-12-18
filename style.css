@@ -270,3 +270,65 @@ body.light-mode .fis-link, body.light-mode .footer-links a, body.light-mode .leg
 body.light-mode .legal-back {
     border-top-color: rgba(15, 23, 42, .18);
 }
+.privacy-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .75);
+}
+
+.privacy-popup[hidden] {
+    display: none;
+}
+
+.privacy-popup-content {
+    width: min(100%, 480px);
+    padding: 30px;
+    border: 1px solid rgba(148, 163, 184, .3);
+    border-radius: 16px;
+    background: #101a2b;
+    color: #f8fafc;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+}
+
+.privacy-popup-content h2 {
+    margin-bottom: 12px;
+}
+
+.privacy-popup-content p {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.privacy-popup-content a {
+    color: #38bdf8;
+}
+
+.privacy-accept {
+    margin-top: 22px;
+    padding: 13px 24px;
+    border: 0;
+    border-radius: 8px;
+    background: #38bdf8;
+    color: #07111e;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.privacy-accept:hover {
+    background: #fff;
+}
+
+body.light-mode .privacy-popup-content {
+    background: #fff;
+    color: #0f172a;
+}
+
+body.light-mode .privacy-popup-content p {
+    color: #334155;
+}
