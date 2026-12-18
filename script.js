@@ -792,17 +792,28 @@ select2.addEventListener("change", drawChart);
 discipline.addEventListener("change", drawChart);
 
 
-// TEMA (uten localStorage)
+// TEMA: følg systeminnstillingen når siden åpnes
 const themeToggle = document.getElementById("themeToggle");
-if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-        document.body.classList.toggle("light-mode");
-        const isLight = document.body.classList.contains("light-mode");
-        themeToggle.textContent = isLight ? "🌙 Mørk modus" : "☀️ Lys modus";
-        drawChart();
-    });
+const systemUsesLightMode = window.matchMedia("(prefers-color-scheme: light)");
+
+function setTheme(isLight) {
+    document.body.classList.toggle("light-mode", isLight);
+
+    if (themeToggle) {
+        themeToggle.textContent = isLight
+            ? "🌙 Mørk modus"
+            : "☀️ Lys modus";
+    }
 }
 
+setTheme(systemUsesLightMode.matches);
+
+if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+        const isLight = document.body.classList.contains("light-mode");
+        setTheme(!isLight);
+    });
+}
 
 // START
 async function init() {
