@@ -813,3 +813,17 @@ async function init() {
 }
 
 init();
+// Popup for personvern
+const privacyPopup = document.getElementById("privacyPopup");
+const acceptPrivacy = document.getElementById("acceptPrivacy");
+
+if (privacyPopup && acceptPrivacy) {
+    if (localStorage.getItem("privacyAccepted") === "yes") {
+        privacyPopup.hidden = true;
+    }
+
+    acceptPrivacy.addEventListener("click", () => {
+        localStorage.setItem("privacyAccepted", "yes");
+        privacyPopup.hidden = true;
+    });
+}
