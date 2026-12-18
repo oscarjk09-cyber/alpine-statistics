@@ -257,3 +257,16 @@ body.light-mode .fis-link, body.light-mode .footer-links a, body.light-mode .leg
     .hero { padding: 70px 6%; min-height: 500px; }
     main { padding: 20px; }
 }
+.legal-back {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(148, 163, 184, .25);
+}
+
+.legal-back .button {
+    margin-top: 0;
+}
+
+body.light-mode .legal-back {
+    border-top-color: rgba(15, 23, 42, .18);
+}
